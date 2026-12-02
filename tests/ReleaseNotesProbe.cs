@@ -31,7 +31,7 @@ namespace Autoclicker
                     "Unavailable settings must not break startup or dismissing notes.");
             Check(!ReleaseNotes.ShouldShow(null, "1.5.4") && !ReleaseNotes.MarkSeen(null, "1.5.4"), "Preview forms must not write application settings.");
             string notes = ReleaseNotes.ReadCurrent();
-            Check(notes.Contains("Autoclicker " + AppInfo.Version) && notes.Contains("What's new") && notes.Contains("• "),
+            Check(notes.Contains(AppInfo.Name + " " + AppInfo.Version) && notes.Contains("• "),
                 "The EXE must embed the current release notes as readable text.");
             Check(ReleaseNotes.ToPlainText("# Changes\n- **Fix** `input`") == "Changes" + Environment.NewLine + "• Fix input", "Simple Markdown must be readable without raw formatting markers.");
 

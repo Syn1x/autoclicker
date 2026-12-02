@@ -125,7 +125,7 @@ namespace Autoclicker
 
         internal CursorPulseOverlay()
         {
-            Text = "Autoclicker click indicator";
+            Text = AppInfo.Name + " click indicator";
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;

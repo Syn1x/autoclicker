@@ -8,7 +8,7 @@ If the application is approved, the signing service attribution will be: Free co
 
 ## Scope and responsibilities
 
-Only `autoclicker.exe` built from the source in [Syn1x/autoclicker](https://github.com/Syn1x/autoclicker) is in scope. The project is maintained by [Syn1x](https://github.com/Syn1x), who is the author, reviewer of outside contributions, and designated release-signing approver.
+Only `AC.exe` (also published as the identical `autoclicker.exe` for existing update clients) built from the source in [Syn1x/autoclicker](https://github.com/Syn1x/autoclicker) is in scope. The project is maintained by [Syn1x](https://github.com/Syn1x), who is the author, reviewer of outside contributions, and designated release-signing approver.
 
 Production signing requires multi-factor authentication for both GitHub and SignPath. Each signing request must receive manual approval from the maintainer. Signing access is not granted to untrusted pull requests.
 

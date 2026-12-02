@@ -9,7 +9,7 @@ namespace Autoclicker
         internal ReleaseNotesForm(string version, string notes)
         {
             SuspendLayout();
-            Text = "What's new - Autoclicker";
+            Text = "What's new - " + AppInfo.Name;
             ClientSize = new Size(500, 420);
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterParent;
@@ -32,7 +32,7 @@ namespace Autoclicker
                 Size = new Size(498, 80) };
             var title = new Label { Text = "What's new", Font = new Font("Segoe UI", 17F), ForeColor = ForeColor,
                 AutoSize = false, Location = new Point(23, 13), Size = new Size(370, 34) };
-            var versionLabel = new Label { Text = "Autoclicker v" + version, ForeColor = AppColors.MutedText,
+            var versionLabel = new Label { Text = AppInfo.Name + " v" + version, ForeColor = AppColors.MutedText,
                 Location = new Point(24, 50), Size = new Size(370, 20), AutoSize = false };
             var close = CreateButton("×");
             close.SetBounds(444, 20, 30, 30);

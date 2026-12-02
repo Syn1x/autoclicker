@@ -122,7 +122,7 @@ namespace Autoclicker
             // Exercise the real helper process with only one EXE in the app folder.
             string appFolder = Path.Combine(root, "folder with spaces & apostrophe's");
             Directory.CreateDirectory(appFolder);
-            string portable = Path.Combine(appFolder, "my autoclicker.exe");
+            string portable = Path.Combine(appFolder, "AC.exe");
             File.WriteAllBytes(portable, payload);
             File.AppendAllText(portable, "old version trailer");
             plan.Target = portable;

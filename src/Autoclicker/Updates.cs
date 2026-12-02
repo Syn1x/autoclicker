@@ -8,6 +8,7 @@ namespace Autoclicker
 {
     internal static class AppInfo
     {
+        internal const string Name = "AC";
         internal const string RepositoryUrl = "https://github.com/Syn1x/autoclicker";
         internal static string Version { get { return typeof(AppInfo).Assembly.GetName().Version.ToString(3); } }
         internal static string SettingsPath

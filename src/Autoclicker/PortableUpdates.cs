@@ -70,7 +70,7 @@ namespace Autoclicker
                 throw new InvalidDataException("The update download did not match its checksum.");
             AssemblyName assembly = AssemblyName.GetAssemblyName(path);
             if (assembly.Name != "Autoclicker" || assembly.Version.ToString(3) != release.Version)
-                throw new InvalidDataException("The update is not the expected Autoclicker version.");
+                throw new InvalidDataException("The update is not the expected " + AppInfo.Name + " version.");
         }
 
         internal static void TryDelete(string path)
@@ -274,7 +274,7 @@ namespace Autoclicker
                 {
                     using (Process parent = Process.GetProcessById(plan.ParentId))
                         if (parent.StartTime.ToUniversalTime().Ticks == plan.ParentStart && !parent.WaitForExit(15000))
-                            throw new IOException("Autoclicker is still running. The original EXE was kept.");
+                            throw new IOException(AppInfo.Name + " is still running. The original EXE was kept.");
                 }
                 catch (ArgumentException) { } // The original process has already exited.
                 Apply(plan, directory);
@@ -288,7 +288,7 @@ namespace Autoclicker
                         UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(plan.Target)
                     }))
                     {
-                        if (app == null) throw new IOException("Update applied; reopen Autoclicker manually.");
+                        if (app == null) throw new IOException("Update applied; reopen " + AppInfo.Name + " manually.");
                     }
                 }
                 return 0;

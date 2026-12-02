@@ -141,7 +141,7 @@ namespace Autoclicker
         internal CrosshairOverlay(CrosshairOptions value)
         {
             options = value;
-            Text = "Autoclicker crosshair";
+            Text = AppInfo.Name + " crosshair";
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;

@@ -1,5 +1,5 @@
 param(
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '1.5.4',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '1.5.5',
     [string]$BuildRoot = (Join-Path $PSScriptRoot '..\artifacts'),
     [switch]$Package
 )
@@ -25,8 +25,10 @@ try {
     if ($Package) {
         $release = Join-Path $BuildRoot "releases-$Version"
         New-Item -ItemType Directory -Path $release -Force | Out-Null
-        $exe = Join-Path $release 'autoclicker.exe'
+        $exe = Join-Path $release 'AC.exe'
         Copy-Item -LiteralPath (Join-Path $publish 'Autoclicker.exe') -Destination $exe
+        # Keep the original asset URL for clients that already use the updater.
+        Copy-Item -LiteralPath $exe -Destination (Join-Path $release 'autoclicker.exe')
         $manifest = [ordered]@{
             version = $Version
             sha256 = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()

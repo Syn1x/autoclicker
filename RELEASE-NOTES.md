@@ -1,8 +1,6 @@
-Autoclicker 1.5.4
+AC 1.5.5
 
-- A What's new window opens once after each update.
-- Click the version number to read patch notes again.
-- Notes work offline.
-- Clicking stops while the notes window is open.
-
-Also includes the RGB cursor glow from v1.5.3.
+- The app is now called AC.
+- New downloads are named AC.exe.
+- Your saved settings, hotkey, crosshair, and click effects carry over.
+- Existing copies still update in place and keep their filename. Download AC.exe if you want the new filename too.

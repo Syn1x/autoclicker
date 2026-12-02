@@ -24,7 +24,7 @@ namespace Autoclicker
             var header = new Panel { BackColor = AppColors.Header };
             header.SetBounds(1, 1, 458, 59);
             Controls.Add(header);
-            Label title = AddLabel(header, "Autoclicker", 19, 13, 198, 34, 17F, ForeColor, false);
+            Label title = AddLabel(header, AppInfo.Name, 19, 13, 198, 34, 17F, ForeColor, false);
             AttachWindowDrag(header);
             AttachWindowDrag(title);
             clickPulse = new ClickPulse { BackColor = header.BackColor };
@@ -41,7 +41,7 @@ namespace Autoclicker
             Button close = MakeButton("×", 408, 16, 28, header.BackColor, soft);
             close.Parent = header;
             close.Height = 28;
-            close.AccessibleName = "Close Autoclicker";
+            close.AccessibleName = "Close " + AppInfo.Name;
             close.Click += delegate { Close(); };
 
             clickerTab = MakeButton("Clicker", 20, 74, 204, AppColors.Raised, ForeColor);

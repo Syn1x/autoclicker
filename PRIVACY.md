@@ -1,6 +1,6 @@
 # Privacy policy
 
-Autoclicker is a local Windows application maintained by [Syn1x](https://github.com/Syn1x). This policy describes version 1.5.4 and was last updated on October 16, 2026.
+AC (previously Autoclicker) is a local Windows application maintained by [Syn1x](https://github.com/Syn1x). This policy describes version 1.5.5 and was last updated on December 1, 2026.
 
 ## Local operation
 
@@ -16,10 +16,10 @@ The app automatically requests the latest update manifest from this repository's
 
 GitHub and its download infrastructure receive ordinary connection information, including your IP address and request time. The app also sends a User-Agent header containing `Autoclicker` and its current version. It does not send your saved preferences, click history, or a unique device identifier. These requests are covered by [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-Clicking and the crosshair remain usable without an internet connection. Version 1.5.4 does not have an in-app switch to disable automatic update checks.
+Clicking and the crosshair remain usable without an internet connection. Version 1.5.5 does not have an in-app switch to disable automatic update checks.
 
 ## Signing and support
 
-SignPath would process release builds during development if signing is approved; the running Autoclicker application does not contact SignPath.
+SignPath would process release builds during development if signing is approved; the running AC application does not contact SignPath.
 
 Questions can be raised through the [project's GitHub issues](https://github.com/Syn1x/autoclicker/issues). Issues are public, so avoid including private information.

@@ -6,8 +6,8 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: System.Reflection.AssemblyTitle("Autoclicker")]
-[assembly: System.Reflection.AssemblyProduct("Autoclicker")]
+[assembly: System.Reflection.AssemblyTitle(Autoclicker.AppInfo.Name)]
+[assembly: System.Reflection.AssemblyProduct(Autoclicker.AppInfo.Name)]
 
 namespace Autoclicker
 {
@@ -95,27 +95,32 @@ namespace Autoclicker
         {
             using (Process current = Process.GetCurrentProcess())
             {
-                Process[] candidates = Process.GetProcessesByName(current.ProcessName);
-                try
+                var names = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                    { current.ProcessName, AppInfo.Name, "Autoclicker" };
+                foreach (string name in names)
                 {
-                    foreach (Process candidate in candidates)
+                    Process[] candidates = Process.GetProcessesByName(name);
+                    try
                     {
-                        if (candidate.Id == current.Id) continue;
-                        try
+                        foreach (Process candidate in candidates)
                         {
-                            IntPtr window = Native.FindMainWindow(candidate.Id);
-                            if (window == IntPtr.Zero) continue;
-                            Native.ShowWindowAsync(window, 9); // Restore if minimized.
-                            Native.SetForegroundWindow(window);
-                            return;
+                            if (candidate.Id == current.Id) continue;
+                            try
+                            {
+                                IntPtr window = Native.FindMainWindow(candidate.Id);
+                                if (window == IntPtr.Zero) continue;
+                                Native.ShowWindowAsync(window, 9); // Restore if minimized.
+                                Native.SetForegroundWindow(window);
+                                return;
+                            }
+                            catch (InvalidOperationException) { } // Existing copy exited.
+                            catch (System.ComponentModel.Win32Exception) { }
                         }
-                        catch (InvalidOperationException) { } // Existing copy exited.
-                        catch (System.ComponentModel.Win32Exception) { }
                     }
-                }
-                finally
-                {
-                    foreach (Process candidate in candidates) candidate.Dispose();
+                    finally
+                    {
+                        foreach (Process candidate in candidates) candidate.Dispose();
+                    }
                 }
             }
         }
@@ -291,7 +296,7 @@ namespace Autoclicker
             settingsPath = configurationPath;
             toggleKey = KeySettings.Load(settingsPath);
             crosshair = new CrosshairController(settingsPath);
-            Text = "Autoclicker";
+            Text = AppInfo.Name;
             using (Stream iconStream = typeof(ClickerForm).Assembly.GetManifestResourceStream("Autoclicker.AppIcon.ico"))
             {
                 applicationIcon = new Icon(iconStream);
@@ -516,7 +521,7 @@ namespace Autoclicker
                 startHint.Text = "Shortcut unavailable";
                 status.Text = "Key unavailable";
                 status.ForeColor = AppColors.Warning;
-                detail.Text = "Windows could not enable the shortcut. Reopen Autoclicker to retry.";
+                detail.Text = "Windows could not enable the shortcut. Reopen " + AppInfo.Name + " to retry.";
             }
         }
 
@@ -598,7 +603,7 @@ namespace Autoclicker
             status.ForeColor = muted;
             status.BackColor = AppColors.Button;
             detail.Text = reason;
-            Text = "Autoclicker";
+            Text = AppInfo.Name;
         }
 
         private void OnTick(object sender, EventArgs e)
@@ -624,7 +629,7 @@ namespace Autoclicker
             UpdateAutoStopHint(now);
             status.Text = "Clicking";
             detail.Text = cursorPulseUnavailable ? "Clicking. Cursor indicator unavailable." : "Left clicks at your cursor.";
-            Text = "Autoclicker - Clicking (" + KeyName + " toggles off)";
+            Text = AppInfo.Name + " - Clicking (" + KeyName + " toggles off)";
         }
 
         private void RefreshClickActivity()
@@ -1069,7 +1074,9 @@ namespace Autoclicker
                     return true;
                 var title = new System.Text.StringBuilder(256);
                 GetWindowText(window, title, title.Capacity);
-                if (title.ToString() != "Autoclicker" && !title.ToString().StartsWith("Autoclicker - Clicking (", StringComparison.Ordinal))
+                string caption = title.ToString();
+                if (caption != AppInfo.Name && !caption.StartsWith(AppInfo.Name + " - Clicking (", StringComparison.Ordinal) &&
+                    caption != "Autoclicker" && !caption.StartsWith("Autoclicker - Clicking (", StringComparison.Ordinal))
                     return true;
                 found = window;
                 return false;
